@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--navy:#12345a;--blue:#1769aa;--gold:#f4b942;--bg:#f3f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#183047}
+.hero{background:linear-gradient(120deg,#102f52,#1479a8);color:white;padding:28px 16px;text-align:center}
+.logo{width:86px;height:86px;border:3px solid #ffd36c;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:#fff;color:#12345a;font-weight:bold;font-size:24px;box-shadow:0 5px 18px #0003}
+h1{font-size:clamp(24px,5vw,38px);margin:5px 0}.sub{font-size:17px;color:#ffe4a8}
+.wrap{max-width:900px;margin:22px auto;padding:0 14px}.card{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #16395b12}
+h2{color:var(--navy);margin:0 0 16px;border-bottom:2px solid #e7eef5;padding-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field label{display:block;font-weight:bold;margin:0 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd7e2;border-radius:9px;font:inherit;background:#fff}
+textarea{min-height:75px}.full{grid-column:1/-1}.fee{background:#fff7df;border:1px solid #f2d58d;padding:13px;border-radius:10px;font-weight:bold}
+button{border:0;border-radius:9px;padding:12px 20px;background:var(--blue);color:white;font-size:16px;font-weight:bold;cursor:pointer}
+button.secondary{background:#52677b}.msg{margin-top:12px;font-weight:bold}.muted{color:#637487;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px;border-bottom:1px solid #e4ebf1;text-align:left}th{background:#edf4fa}
+.adminrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:16px}table{display:block;overflow:auto;white-space:nowrap}}
+</style></head>
+<body>
+<header class="hero">
+ <div class="logo">৯৫</div>
+ <h1>এসএসসি ও সমমাননা ব্যাচ ৯৫</h1>
+ <div class="sub">রৌমারী, কুড়িগ্রাম</div>
+ <p>বন্ধুত্ব • স্মৃতি • মিলনমেলা</p>
+</header>
+<main class="wrap">
+<section class="card">
+<h2>সদস্য নিবন্ধন ফরম</h2>
+<p class="fee">নির্ধারিত নিবন্ধন ফি: <span id="fee">লোড হচ্ছে...</span> টাকা</p>
+<form id="regForm">
+<div class="grid">
+<div class="field"><label>সদস্যের পূর্ণ নাম *</label><input name="name" required maxlength="100"></div>
+<div class="field"><label>পিতার নাম</label><input name="father" maxlength="100"></div>
+<div class="field"><label>বিদ্যালয়ের নাম *</label><input name="school" required maxlength="150"></div>
+<div class="field"><label>এসএসসি পাসের সাল</label><input name="year" placeholder="যেমন: ১৯৯৫"></div>
+<div class="field"><label>মোবাইল নম্বর *</label><input name="mobile" required inputmode="tel" maxlength="20"></div>
+<div class="field"><label>ইমেইল (ঐচ্ছিক)</label><input name="email" type="email"></div>
+<div class="field full"><label>বর্তমান ঠিকানা</label><textarea name="address"></textarea></div>
+<div class="field"><label>বর্তমান পেশা</label><input name="profession"></div>
+<div class="field"><label>অনুষ্ঠানে অংশগ্রহণ</label><select name="attend"><option>হ্যাঁ</option><option>না</option><option>নিশ্চিত নই</option></select></div>
+<div class="field"><label>পেমেন্ট মাধ্যম</label><select name="method"><option>বিকাশ</option><option>নগদ</option><option>রকেট</option><option>সরাসরি নগদ জমা</option></select></div>
+<div class="field"><label>ট্রানজেকশন নম্বর / জমার বিবরণ</label><input name="paymentInfo" placeholder="টাকা জমার পর লিখুন"></div>
+<div class="field full muted">ফরম জমা দিলে আপনার নিবন্ধন নম্বর দেখানো হবে। টাকা জমা যাচাই করে অ্যাডমিন নিবন্ধন অনুমোদন করবেন।</div>
+</div><p><button type="submit">নিবন্ধন জমা দিন</button></p><div class="msg" id="regMsg"></div>
+</form></section>
+<section class="card">
+<h2>অ্যাডমিন প্রবেশ</h2>
+<div class="adminrow"><input id="pin" type="password" placeholder="অ্যাডমিন PIN" style="max-width:220px"><button type="button" onclick="login()">লগইন</button></div>
+<div id="adminPanel" hidden>
+<div class="grid">
+<div class="fee">মোট সদস্য: <span id="total">০</span></div><div class="fee">অনুমোদিত: <span id="paid">০</span></div>
+<div class="fee">যাচাই অপেক্ষমাণ: <span id="pending">০</span></div><div class="fee">মোট আদায়: <span id="collected">০</span> টাকা</div>
+</div>
+<div class="adminrow" style="margin-top:14px"><input id="newFee" type="number" min="0" placeholder="নতুন নিবন্ধন ফি"><button onclick="saveFee()">ফি সংরক্ষণ</button><button class="secondary" onclick="loadAdmin()">তালিকা রিফ্রেশ</button></div>
+<div style="overflow:auto"><table><thead><tr><th>নিবন্ধন নম্বর</th><th>নাম</th><th>বিদ্যালয়</th><th>মোবাইল</th><th>মাধ্যম</th><th>অবস্থা</th><th>কাজ</th></tr></thead><tbody id="members"></tbody></table></div>
+</div><div class="msg" id="adminMsg"></div>
+</section>
+<p class="muted" style="text-align:center">এসএসসি ও সমমাননা ব্যাচ ৯৫ • রৌমারী, কুড়িগ্রাম</p>
+</main>
+<script>
+let adminPin='';
+function showErr(el,e){document.getElementById(el).textContent=e.message||String(e);}
+function loadFee(){google.script.run.withSuccessHandler(x=>{document.getElementById('fee').textContent=Number(x.fee).toLocaleString('bn-BD');document.getElementById('newFee').value=x.fee;}).withFailureHandler(e=>showErr('regMsg',e)).getPublicConfig();}
+document.getElementById('regForm').addEventListener('submit',function(ev){
+ ev.preventDefault();const f=Object.fromEntries(new FormData(this).entries());const b=this.querySelector('button');b.disabled=true;b.textContent='জমা হচ্ছে...';
+ google.script.run.withSuccessHandler(r=>{document.getElementById('regMsg').textContent='নিবন্ধন জমা হয়েছে। আপনার নিবন্ধন নম্বর: '+r.id+'। ফি: '+r.fee+' টাকা।';this.reset();b.disabled=false;b.textContent='নিবন্ধন জমা দিন';}).withFailureHandler(e=>{showErr('regMsg',e);b.disabled=false;b.textContent='নিবন্ধন জমা দিন';}).submitRegistration(f);
+});
+function login(){adminPin=document.getElementById('pin').value;google.script.run.withSuccessHandler(d=>{document.getElementById('adminPanel').hidden=false;render(d);document.getElementById('adminMsg').textContent='লগইন সফল।';}).withFailureHandler(e=>showErr('adminMsg',e)).adminLogin(adminPin);}
+function loadAdmin(){google.script.run.withSuccessHandler(render).withFailureHandler(e=>showErr('adminMsg',e)).adminLogin(adminPin);}
+function render(d){
+ document.getElementById('total').textContent=d.total.toLocaleString('bn-BD');document.getElementById('paid').textContent=d.paid.toLocaleString('bn-BD');document.getElementById('pending').textContent=d.pending.toLocaleString('bn-BD');document.getElementById('collected').textContent=d.collected.toLocaleString('bn-BD');
+ document.getElementById('members').innerHTML=d.members.map(m=>`<tr><td>${esc(m.id)}</td><td>${esc(m.name)}</td><td>${esc(m.school)}</td><td>${esc(m.mobile)}</td><td>${esc(m.method)}</td><td>${esc(m.status)}</td><td>${m.status==='অনুমোদিত'?'অনুমোদিত':`<button onclick="approve(${m.row})">অনুমোদন</button>`}</td></tr>`).join('');
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function approve(row){google.script.run.withSuccessHandler(d=>{render(d);document.getElementById('adminMsg').textContent='পেমেন্ট অনুমোদিত হয়েছে।';}).withFailureHandler(e=>showErr('adminMsg',e)).adminUpdate(adminPin,'approve',row);}
+function saveFee(){const v=document.getElementById('newFee').value;google.script.run.withSuccessHandler(d=>{render(d);document.getElementById('fee').textContent=Number(v).toLocaleString('bn-BD');document.getElementById('adminMsg').textContent='নতুন ফি সংরক্ষণ হয়েছে।';}).withFailureHandler(e=>showErr('adminMsg',e)).adminUpdate(adminPin,'fee',v);}
+loadFee();
+</script></body></html>
